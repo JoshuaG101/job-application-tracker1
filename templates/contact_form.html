@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>{{ 'Edit' if contact else 'Add' }} Contact</h1>
+        <p class="text-muted">Save recruiter or network details</p>
+    </div>
+    <a href="{{ url_for('list_contacts') }}" class="btn btn-secondary">Cancel</a>
+</div>
+
+<div class="card" style="max-width: 800px;">
+    <form method="POST">
+        <div class="form-group">
+            <label for="contact_name">Full Name *</label>
+            <input type="text" id="contact_name" name="contact_name" value="{{ contact.contact_name if contact else '' }}" required>
+        </div>
+        
+        <div class="flex-row" style="gap: 1.5rem; margin-bottom: 1.5rem;">
+            <div class="form-group" style="flex: 1; margin: 0;">
+                <label for="title">Job Title</label>
+                <input type="text" id="title" name="title" value="{{ contact.title if contact else '' }}" placeholder="e.g. Technical Recruiter">
+            </div>
+            
+            <div class="form-group" style="flex: 1; margin: 0;">
+                <label for="company_id">Associated Company</label>
+                <select id="company_id" name="company_id">
+                    <option value="">-- None / Independent --</option>
+                    {% for company in companies %}
+                        <option value="{{ company.company_id }}" {% if contact and contact.company_id == company.company_id %}selected{% endif %}>
+                            {{ company.company_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="flex-row" style="gap: 1.5rem; margin-bottom: 1.5rem;">
+            <div class="form-group" style="flex: 1; margin: 0;">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" value="{{ contact.email if contact else '' }}">
+            </div>
+            
+            <div class="form-group" style="flex: 1; margin: 0;">
+                <label for="phone">Phone Number</label>
+                <input type="text" id="phone" name="phone" value="{{ contact.phone if contact else '' }}">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="linkedin_url">LinkedIn URL</label>
+            <input type="url" id="linkedin_url" name="linkedin_url" value="{{ contact.linkedin_url if contact else '' }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="notes">Notes/Context</label>
+            <textarea id="notes" name="notes" rows="4" placeholder="Where did you meet? What did you discuss?">{{ contact.notes if contact else '' }}</textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Save Contact</button>
+    </form>
+</div>
+{% endblock %}

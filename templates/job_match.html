@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>AI Skill Matcher <i class="ph-fill ph-sparkle" style="color: var(--accent-primary);"></i></h1>
+        <p class="text-muted">Enter your skills to see which saved jobs you match best with based on your profile.</p>
+    </div>
+</div>
+
+<div class="card" style="margin-bottom: 2rem;">
+    <form method="POST" action="{{ url_for('job_match') }}" class="flex-row">
+        <div class="form-group" style="flex: 1; margin-bottom: 0;">
+            <input type="text" name="skills" placeholder="Enter your skills, comma separated (e.g. Python, SQL, Flask)" value="{{ user_skills }}" required style="font-size: 1.1rem; padding: 1rem;">
+        </div>
+        <button type="submit" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.05rem;">
+            Find Matches
+        </button>
+    </form>
+</div>
+
+{% if user_skills %}
+    <h2>Match Results</h2>
+    
+    {% if matches %}
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 1.5rem;">
+            {% for item in matches %}
+                {% set match_color = 'var(--success)' if item.match_percent >= 80 else 'var(--warning)' if item.match_percent >= 50 else 'var(--danger)' %}
+                <div class="card" style="display: flex; flex-direction: column;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                        <div>
+                            <h3 style="margin-bottom: 0.25rem;">{{ item.job.job_title }}</h3>
+                            <div class="text-muted" style="font-size: 0.9em;">{{ item.job.company_name }}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <!-- <div style="font-size: 1.5rem; font-weight: 800; color: {{ match_color }};">
+                                {{ item.match_percent }}%
+                            </div> -->
+                            <div class="text-muted" style="font-size: 0.8em;">{{ item.matched_count }}/{{ item.total_req }} skills</div>
+                        </div>
+                    </div>
+                    
+                    <div class="match-bar-bg" style="margin-bottom: 1.5rem;">
+                        <!-- <div class="match-bar-fill" style="width: {{ item.match_percent }}%; background: {{ match_color }};"></div> -->
+                    </div>
+                    
+                    <div style="flex: 1;">
+                        <div style="margin-bottom: 0.75rem;">
+                            <strong style="font-size: 0.85em; text-transform: uppercase; color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Matched Skills:</strong>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+                                {% for s in item.matched %}
+                                    <span class="badge badge-success">{{ s }}</span>
+                                {% else %}
+                                    <span class="text-muted" style="font-size: 0.9em;">None</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <strong style="font-size: 0.85em; text-transform: uppercase; color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Missing Skills:</strong>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+                                {% for s in item.missing %}
+                                    <span class="badge badge-danger" style="opacity: 0.8;">{{ s }}</span>
+                                {% else %}
+                                    <span class="text-muted" style="font-size: 0.9em;">None! You're a perfect match.</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 1.5rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                        <form action="{{ url_for('add_application') }}" method="GET" style="display:inline;">
+                            <button type="submit" class="btn btn-sm btn-secondary" style="width: 100%; justify-content: center;">Apply Now</button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card text-center" style="padding: 3rem;">
+            <i class="ph ph-ghost text-muted" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+            <h3>No Jobs Found with Requirements</h3>
+            <p class="text-muted">Ensure you have saved Jobs that have 'Required Skills' listed.</p>
+        </div>
+    {% endif %}
+    
+{% elif request.method == 'POST' %}
+    <div class="card text-center text-muted">Please enter some skills to start matching.</div>
+{% endif %}
+
+{% endblock %}

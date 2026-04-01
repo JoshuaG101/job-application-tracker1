@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>{{ 'Update' if application else 'Log' }} Application</h1>
+        <p class="text-muted">Track application progress</p>
+    </div>
+    <a href="{{ url_for('list_applications') }}" class="btn btn-secondary">Cancel</a>
+</div>
+
+<div class="card" style="max-width: 600px;">
+    <form method="POST">
+        <div class="form-group">
+            <label for="job_id">Job Target *</label>
+            <select id="job_id" name="job_id" required>
+                <option value="">-- Select Job --</option>
+                {% for job in jobs %}
+                    <option value="{{ job.job_id }}" {% if application and application.job_id == job.job_id %}selected{% endif %}>
+                        {{ job.company_name }} - {{ job.job_title }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="flex-row" style="gap: 1.5rem; margin-bottom: 1.5rem;">
+            <div class="form-group" style="flex: 1; margin: 0;">
+                <label for="application_date">Date Applied *</label>
+                <input type="date" id="application_date" name="application_date" value="{{ application.application_date if application else '' }}" required>
+            </div>
+            
+            <div class="form-group" style="flex: 1; margin: 0;">
+                <label for="status">Current Status *</label>
+                <select id="status" name="status" required>
+                    {% for st in ['Applied', 'Screening', 'Interview', 'Offer', 'Rejected', 'Withdrawn'] %}
+                        <option value="{{ st }}" {% if application and application.status == st %}selected{% endif %}>{{ st }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="resume_version">Resume Version</label>
+            <input type="text" id="resume_version" name="resume_version" placeholder="e.g. Frontend v2, General Manager" value="{{ application.resume_version if application else '' }}">
+        </div>
+
+        <div class="form-group flex-row">
+            <input type="checkbox" id="cover_letter_sent" name="cover_letter_sent" style="width: auto; accent-color: var(--accent-primary);" {% if application and application.cover_letter_sent %}checked{% endif %}>
+            <label for="cover_letter_sent" style="margin: 0; cursor: pointer;">Cover Letter Sent?</label>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Save Application</button>
+    </form>
+</div>
+{% endblock %}

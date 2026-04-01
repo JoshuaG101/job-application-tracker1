@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>{{ 'Edit' if job else 'Add' }} Job</h1>
+        <p class="text-muted">Enter target role details</p>
+    </div>
+    <a href="{{ url_for('list_jobs') }}" class="btn btn-secondary">Cancel</a>
+</div>
+
+<div class="card" style="max-width: 800px;">
+    <form method="POST">
+        <div class="form-group">
+            <label for="company_id">Company *</label>
+            <select id="company_id" name="company_id" required>
+                <option value="">-- Select Company --</option>
+                {% for company in companies %}
+                    <option value="{{ company.company_id }}" {% if job and job.company_id == company.company_id %}selected{% endif %}>
+                        {{ company.company_name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="job_title">Job Title *</label>
+            <input type="text" id="job_title" name="job_title" value="{{ job.job_title if job else '' }}" required>
+        </div>
+
+        <div class="flex-row" style="gap: 1.5rem; margin-bottom: 1.5rem;">
+            <div class="form-group" style="flex: 1; margin: 0;">
+                <label for="job_type">Job Type</label>
+                <select id="job_type" name="job_type">
+                    <option value="">-- Select --</option>
+                    {% for t in ['Full-time', 'Part-time', 'Contract', 'Internship'] %}
+                        <option value="{{ t }}" {% if job and job.job_type == t %}selected{% endif %}>{{ t }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group" style="flex: 1; margin: 0;">
+                <label for="date_posted">Date Posted</label>
+                <input type="date" id="date_posted" name="date_posted" value="{{ job.date_posted if job else '' }}">
+            </div>
+        </div>
+
+        <div class="flex-row" style="gap: 1.5rem; margin-bottom: 1.5rem;">
+            <div class="form-group" style="flex: 1; margin: 0;">
+                <label for="salary_min">Min Salary</label>
+                <input type="number" id="salary_min" name="salary_min" value="{{ job.salary_min if job else '' }}">
+            </div>
+            
+            <div class="form-group" style="flex: 1; margin: 0;">
+                <label for="salary_max">Max Salary</label>
+                <input type="number" id="salary_max" name="salary_max" value="{{ job.salary_max if job else '' }}">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="job_url">Job URL</label>
+            <input type="url" id="job_url" name="job_url" value="{{ job.job_url if job else '' }}">
+        </div>
+
+        <div class="form-group">
+            <label for="requirements">Required Skills (Comma separated for Job Matching)</label>
+            <textarea id="requirements" name="requirements" rows="3" placeholder="e.g., Python, SQL, Flask">{{ job.requirements_str if job else '' }}</textarea>
+            <small class="text-muted">Vital for the Job Match feature computation.</small>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Save Job</button>
+    </form>
+</div>
+{% endblock %}

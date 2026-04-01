@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Phosphor Icons for aesthetic UI elements -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <i class="ph-fill ph-target"></i>
+            JobTracker
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="{{ url_for('dashboard') }}" class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}"><i class="ph ph-squares-four"></i> Dashboard</a></li>
+            <li><a href="{{ url_for('list_companies') }}" class="nav-item {% if request.endpoint and 'companies' in request.endpoint %}active{% endif %}"><i class="ph ph-buildings"></i> Companies</a></li>
+            <li><a href="{{ url_for('list_jobs') }}" class="nav-item {% if request.endpoint and 'jobs' in request.endpoint %}active{% endif %}"><i class="ph ph-briefcase"></i> Jobs</a></li>
+            <li><a href="{{ url_for('list_applications') }}" class="nav-item {% if request.endpoint and 'applications' in request.endpoint %}active{% endif %}"><i class="ph ph-paper-plane-tilt"></i> Applications</a></li>
+            <li><a href="{{ url_for('list_contacts') }}" class="nav-item {% if request.endpoint and 'contacts' in request.endpoint %}active{% endif %}"><i class="ph ph-address-book"></i> Contacts</a></li>
+            <li><a href="{{ url_for('job_match') }}" class="nav-item {% if request.endpoint == 'job_match' %}active{% endif %}"><i class="ph ph-magic-wand"></i> Job Match</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+</body>
+</html>
