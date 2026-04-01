@@ -130,7 +130,7 @@ def add_job():
     if request.method == 'POST':
         company_id = request.form['company_id']
         title = request.form['job_title']
-        job_type = request.form.get('job_type')
+        job_type = request.form.get('job_type') or None
         salary_min = request.form.get('salary_min') or None
         salary_max = request.form.get('salary_max') or None
         url = request.form.get('job_url', '')
@@ -163,7 +163,7 @@ def edit_job(id):
     if request.method == 'POST':
         company_id = request.form['company_id']
         title = request.form['job_title']
-        job_type = request.form.get('job_type')
+        job_type = request.form.get('job_type') or None
         salary_min = request.form.get('salary_min') or None
         salary_max = request.form.get('salary_max') or None
         url = request.form.get('job_url', '')
